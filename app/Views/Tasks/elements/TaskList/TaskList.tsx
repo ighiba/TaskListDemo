@@ -1,15 +1,16 @@
 import TaskModel from "@/models/TaskModel";
 import { FlatList } from "react-native";
 import styles from "./TaskList.styles";
-import TaskListItem from "./TaskListItem";
+import TaskListItem from "./elements/TaskListItem";
 
 type Props = {
   tasks: TaskModel[];
+  onDonePress: (task: TaskModel) => void;
 }
 
-export default function TaskList({ tasks }: Props) {
+export default function TaskList({ tasks, onDonePress }: Props) {
   const renderItem = ({ item }: { item: TaskModel }) => {
-    return <TaskListItem task={item} />
+    return <TaskListItem task={item} onDonePress={onDonePress} />
   }
 
   return (
