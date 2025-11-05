@@ -4,6 +4,8 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     height: 50,
+    paddingLeft: 10,
+    paddingRight: 10,
     marginTop: 5,
     marginBottom: 5,
     borderRadius: 10,
@@ -26,11 +28,6 @@ const styles = StyleSheet.create({
     opacity: 0.5,
     textDecorationLine: "line-through",
   },
-  button: {
-    width: 30,
-    padding: 10,
-    height: "100%"
-  }
 });
 
 export default styles;
