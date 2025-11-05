@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
     height: "100%",
     paddingLeft: 20,
     paddingRight: 20,
+    paddingTop: 10
   },
 });
 
