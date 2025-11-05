@@ -3,6 +3,7 @@ import { useNavigation } from "expo-router";
 import React from "react";
 import { Button, View } from "react-native";
 import TaskList from "./elements/TaskList/TaskList";
+import toggleTaskById from "./helpers/taskToggle";
 import styles from "./Tasks.styles";
 
 export default function Tasks() {
@@ -16,11 +17,11 @@ export default function Tasks() {
     setTasks(prev => [...prev, createTask(`Task ${prev.length + 1}`)]);
   };
 
-  const handleDonePress = (task: TaskModel) => {
-    setTasks(prev => prev.map(t => t.id === task.id ? { ...t, isCompleted: !t.isCompleted } : t));
+  const handlToggleTask = (task: TaskModel) => {
+    setTasks(prev => toggleTaskById(task.id, prev));
   };
 
-  const remainingCount = React.useMemo(
+  const remainingTaskCount = React.useMemo(
     () => tasks.filter(task => !task.isCompleted).length,
     [tasks]
   );
@@ -28,16 +29,16 @@ export default function Tasks() {
   const navigation = useNavigation();
   React.useLayoutEffect(() => {
     navigation.setOptions({
-      title: `Remaining tasks: ${remainingCount}`,
+      title: `Remaining tasks: ${remainingTaskCount}`,
       headerRight: () => (
         <Button title="Add Task" onPress={handleAddTask}/>
       ),
     });
-  }, [navigation, handleAddTask, remainingCount]);
+  }, [navigation, handleAddTask, remainingTaskCount]);
 
   return (
     <View style={styles.container}>
-      <TaskList tasks={tasks} onDonePress={handleDonePress} />
+      <TaskList tasks={tasks} onDonePress={handlToggleTask} />
     </View>
   )
 }
