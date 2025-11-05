@@ -17,7 +17,7 @@ export default function Tasks() {
     setTasks(prev => [...prev, createTask(`Task ${prev.length + 1}`)]);
   };
 
-  const handlToggleTask = (task: TaskModel) => {
+  const handleToggleTask = (task: TaskModel) => {
     setTasks(prev => toggleTaskById(task.id, prev));
   };
 
@@ -38,7 +38,7 @@ export default function Tasks() {
 
   return (
     <View style={styles.container}>
-      <TaskList tasks={tasks} onDonePress={handlToggleTask} />
+      <TaskList tasks={tasks} onDonePress={handleToggleTask} />
     </View>
   )
 }
